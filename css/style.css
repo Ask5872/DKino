@@ -1,0 +1,99 @@
+/* css/style.css — ФИНАЛЬНАЯ ТЕМНАЯ ТЕМА */
+body {
+    background-color: #141414 !important; /* Темный фон (Netflix style) */
+    color: #e5e5e5 !important; /* Светло-серый текст, приятный глазу */
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    min-height: 100vh;
+}
+
+/* --- НАВИГАЦИЯ --- */
+.navbar {
+    background-color: #000000 !important; /* Чисто черный хедер */
+    border-bottom: 1px solid #333;
+    padding: 10px 0;
+}
+.navbar-brand {
+    color: #ffc107 !important; /* Желтый логотип */
+    font-weight: 800;
+    text-transform: uppercase;
+    font-size: 1.5rem;
+}
+
+/* --- СЕТКА И КАРТОЧКИ (Исправление гигантских фото) --- */
+.movie-card {
+    background-color: #181818;
+    border-radius: 4px;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+    border: none;
+    height: 100%; /* Чтобы карточки были одной высоты */
+}
+.movie-card:hover {
+    transform: scale(1.05); /* Легкое увеличение при наведении */
+    z-index: 10;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.8);
+}
+
+/* Контейнер для постера - держит размер */
+.poster-wrap {
+    position: relative;
+    width: 100%;
+    padding-top: 150%; /* Соотношение сторон 2:3 (стандарт постера) */
+    background: #222;
+}
+.poster-wrap img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Картинка обрезается, но не плющится */
+}
+
+/* Текст в карточке */
+.card-body {
+    padding: 10px;
+}
+.movie-title {
+    color: #fff;
+    font-size: 0.95rem;
+    font-weight: bold;
+    margin-bottom: 5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis; /* Если текст длинный - ставит "..." */
+}
+.movie-meta {
+    font-size: 0.8rem;
+    color: #a3a3a3;
+}
+
+/* --- ПОЛЯ ВВОДА (Исправление невидимого текста) --- */
+/* Используем !important, чтобы перебить стандартные стили браузера */
+input.form-control, select.form-select, textarea.form-control {
+    background-color: #333333 !important; /* Темно-серый фон поля */
+    border: 1px solid #444 !important;
+    color: #ffffff !important; /* БЕЛЫЙ текст */
+}
+input.form-control:focus, select.form-select:focus {
+    background-color: #444 !important;
+    color: #fff !important;
+    border-color: #ffc107 !important;
+    box-shadow: none !important;
+}
+/* Цвет подсказки "Найти фильм..." */
+::placeholder {
+    color: #bbbbbb !important;
+    opacity: 1;
+}
+
+/* --- КНОПКИ --- */
+.btn-warning {
+    background-color: #ffc107;
+    border: none;
+    font-weight: bold;
+    color: #000;
+}
+.btn-warning:hover {
+    background-color: #e6ac00;
+}
